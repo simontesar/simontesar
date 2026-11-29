@@ -1,0 +1,4 @@
+.DS_Store
+
+# Source photos stay local; only the pixel-art images are committed.
+assets/originals/
