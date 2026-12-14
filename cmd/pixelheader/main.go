@@ -37,9 +37,9 @@ func main() {
 	outDir := flag.String("out", "assets/pixel", "folder for the pixel-art images")
 	readme := flag.String("readme", "README.md", "README to embed the header in (empty: skip)")
 	embedName := flag.String("embed", "", "pixel-art image to embed, e.g. IMG_0042.png (default: the first one)")
-	width := flag.Int("width", 128, "pixel-art width; height is width*3/8")
-	scale := flag.Int("scale", 8, "nearest-neighbour upscale factor of the output")
-	colors := flag.Int("colors", 32, "palette size per image")
+	width := flag.Int("width", 256, "pixel-art width; height is width*3/8")
+	scale := flag.Int("scale", 6, "nearest-neighbour upscale factor of the output")
+	colors := flag.Int("colors", 48, "palette size per image")
 	flag.Parse()
 
 	files, err := filepath.Glob(filepath.Join(*photos, "*"))

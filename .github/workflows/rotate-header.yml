@@ -1,0 +1,31 @@
+name: Rotate header
+
+on:
+  schedule:
+    - cron: "0 4 * * *" # daily, 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Embed today's pixel-art image
+        run: |
+          images=(assets/pixel/*.png)
+          day=$(( $(date -u +%s) / 86400 ))
+          image=${images[day % ${#images[@]}]}
+          sed -i -E "/pixel-header:start/,/pixel-header:end/ s#src=\"[^\"]*\"#src=\"$image\"#" README.md
+          echo "IMAGE=$(basename "$image")" >> "$GITHUB_ENV"
+
+      - name: Commit and push
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: rotate header to $IMAGE"
+          git push
