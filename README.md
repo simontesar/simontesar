@@ -1,3 +1,3 @@
 <!-- pixel-header:start -->
-<p align="center"><img src="assets/pixel/IMG_8208.png" alt="Pixel-art header made from one of my photos" width="100%"></p>
+<p align="center"><img src="assets/pixel/IMG_8217.png" alt="Pixel-art header made from one of my photos" width="100%"></p>
 <!-- pixel-header:end -->
